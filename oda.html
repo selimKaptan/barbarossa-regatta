@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- What a room's link opens (Room.Link, ?oda=CODE): on an iPhone the app, or the App Store without it; elsewhere the web
+     game. Buttons, not a redirect: without the app Safari answers the app's address with an error. The code stays in
+     sight, for a player who has just installed the game and types it. -->
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barbarossa: Sailing Regatta</title>
+<meta property="og:title" content="Barbarossa: Sailing Regatta">
+<meta property="og:description" content="Yarış odasına davetlisin. You are invited to a race room.">
+<meta property="og:image" content="https://selimkaptan.github.io/barbarossa-regatta/oda.png">
+<meta property="og:type" content="website">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; background: linear-gradient(#16305A, #0A192F); color: #F8FAFC;
+         font: 17px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { box-sizing: border-box; width: min(400px, 100vw); padding: 32px 24px calc(32px + env(safe-area-inset-bottom)); text-align: center; }
+  img { width: 104px; height: 104px; border-radius: 23px; }
+  h1 { font-size: 24px; line-height: 1.2; margin: 18px 0 6px; }
+  p { margin: 0; color: #B3C0D1; }
+  #code { margin: 20px 0 22px; padding: 12px 0; border: 1px solid #00D2D3; border-radius: 12px; color: #fff;
+          font: 700 34px/1.2 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .16em; text-indent: .16em; user-select: all; -webkit-user-select: all; }
+  a { display: block; margin-top: 12px; padding: 16px; border-radius: 12px; font-weight: 700; text-decoration: none; }
+  .go { background: #FF5A36; color: #0A192F; }
+  .other { border: 1px solid #94A3B8; color: #F8FAFC; }
+  #hint { margin-top: 18px; font-size: 15px; }
+  [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <img src="oda.png" alt="">
+  <h1 id="title"></h1>
+  <p id="say"></p>
+  <div id="code"></div>
+  <a id="open" class="go"></a>
+  <a id="web" class="go"></a>
+  <a id="store" class="other" href="https://apps.apple.com/app/id6843010007"></a>
+  <p id="hint"></p>
+</main>
+<script>
+  const tr = /^tr/i.test(navigator.language), $ = id => document.getElementById(id);
+  const m = /[?&]oda=([A-Za-z0-9]{4,10})(?:&|$)/.exec(location.search), code = m ? m[1].toUpperCase() : "";
+  // An iPad says it is a Mac; a Mac has no touch.
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  document.documentElement.lang = tr ? "tr" : "en";
+  $("title").textContent = code ? (tr ? "Yarış odasına davetlisin" : "You are invited to a race room") : "Barbarossa: Sailing Regatta";
+  $("say").textContent = code ? (tr ? "Oda kodu" : "Room code") : "";
+  $("code").textContent = code;
+  $("code").hidden = !code;
+  $("open").textContent = tr ? "Odayı oyunda aç" : "Open the room in the game";
+  $("open").href = "barbarossa://oda?oda=" + code;
+  $("open").hidden = !ios || !code;
+  $("store").textContent = tr ? "App Store'dan indir" : "Get it on the App Store";
+  $("web").textContent = tr ? "Tarayıcıda oyna" : "Play in the browser";
+  $("web").href = "./" + (code ? "?oda=" + code : "");
+  $("web").hidden = ios;
+  $("hint").textContent = !ios || !code ? "" : tr ? "Açılmazsa oyunu indir ya da güncelle, sonra Özel Oyun ekranında bu kodu yaz."
+    : "If it does not open, install or update the game, then type this code on the Private Game screen.";
+</script>
+</body>
+</html>
